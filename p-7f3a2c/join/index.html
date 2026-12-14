@@ -192,7 +192,7 @@ async function submitBooking(ev){
     ].map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("");
     document.getElementById("done-pay").innerHTML =
       "<b>خطوة الدفع:</b> حوّل <b>"+d.amount+" ج.م</b> فودافون كاش على <b>"+(d.vodafoneCash||VODA)+"</b>، وابعت صورة التحويل على واتساب مع الرقم المرجعي <b>"+d.ref+"</b>. المقعد بيتأكد بعد المراجعة.";
-    document.getElementById("done-wa").href = "https://wa.me/201114964994?text=" + encodeURIComponent("السلام عليكم أستاذ أحمد، حوّلت " + d.amount + " ج.م فودافون كاش لحجز " + d.studentName + " — الرقم المرجعي " + d.ref);
+    document.getElementById("done-wa").href = "https://wa.me/201114964994?text=" + encodeURIComponent("السلام عليكم أستاذ أحمد، حوّلت " + d.amount + " ج.م فودافون كاش لحجز " + d.studentName + " · الرقم المرجعي " + d.ref);
     showTab("done");
     document.getElementById("form-book").reset();
     loadSeats();
@@ -219,7 +219,7 @@ async function checkPortal(){
       ["حالة الاشتراك", d.status],
       ["المجموعة", d.group ? d.group.name + " · " + d.group.days + " · " + d.group.time : "لسه هتتحدد"],
       ["المطلوب", d.amount + " ج.م"],
-      ["المقاعد", d.seats ? ("باقي " + d.seats.left + " من " + d.seats.capacity) : "—"]
+      ["المقاعد", d.seats ? ("باقي " + d.seats.left + " من " + d.seats.capacity) : "غير متاح"]
     ];
     document.getElementById("portal-result").innerHTML =
       '<div class="card"><h2>حالة الاشتراك</h2>' +
@@ -229,6 +229,7 @@ async function checkPortal(){
   }catch(err){ showErr("portal-err", err.message || "حصلت مشكلة، جرب تاني"); }
 }
 loadSeats();
+if(location.hash==="#portal"){showTab("portal");}
 </script>
 </body>
 </html>
