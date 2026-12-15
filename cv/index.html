@@ -111,6 +111,8 @@
   .entry .where{margin:2px 0 0;font-size:13px;color:var(--muted)}
   .entry .what{margin:4px 0 0;font-size:13.5px;color:#2b3242}
 
+  body[dir="rtl"] .when{direction:ltr;unicode-bidi:isolate;text-align:right}
+  body[dir="rtl"] .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
   .status{
     display:grid;grid-template-columns:auto 1fr;gap:4px 12px;
     background:#f7f8fa;border-inline-start:3px solid var(--gold);
@@ -214,7 +216,9 @@
     .when{font-size:8.6pt}
     .entry h3{font-size:9.6pt}
     .entry .what,.entry .where{font-size:8.8pt;margin-top:1px}
-    .status{padding:8px 10px;margin-bottom:8px;font-size:8.8pt;break-inside:avoid}
+    body[dir="rtl"] .when{direction:ltr;unicode-bidi:isolate;text-align:right}
+  body[dir="rtl"] .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .status{padding:8px 10px;margin-bottom:8px;font-size:8.8pt;break-inside:avoid}
     h3.grp{font-size:8.8pt;margin:10px 0 2px;break-after:avoid}
     ul.courses li{padding:4px 0;break-inside:avoid}
     ul.courses .t{font-size:8.9pt}
@@ -314,8 +318,8 @@
     <ul class="courses">
       <li>
         <span class="t">Real World Math: Algebra (MA007) · Saylor Academy</span>
-        <span class="s">الولايات المتحدة · نتيجة ٨٩٪ · رقم الشهادة 3582274409AA</span>
-        <span class="h">٣٥ ساعة<small>٣.٥ CEU</small></span>
+        <span class="s">الولايات المتحدة · نتيجة ٨٩٪ · رقم الشهادة <bdi dir="ltr">3582274409AA</bdi></span>
+        <span class="h">٣٥ ساعة<small class="num">٣.٥ CEU</small></span>
       </li>
       <li>
         <span class="t">Introduction to Linear Algebra · Wolfram U</span>
@@ -329,17 +333,17 @@
       </li>
       <li>
         <span class="t">Global Entrepreneurship &amp; Innovation Bootcamp · Thunderbird / Arizona State University</span>
-        <span class="s">مبادرة 100 Million Learners · ديسمبر ٢٠٢٦</span>
+        <span class="s">مبادرة <bdi dir="ltr">100 Million Learners</bdi> · ديسمبر ٢٠٢٦</span>
         <span class="h">شهادة</span>
       </li>
       <li>
         <span class="t">Artificial Intelligence for Global Entrepreneurs and Professionals · Thunderbird / ASU</span>
-        <span class="s">مبادرة 100 Million Learners · ديسمبر ٢٠٢٦</span>
+        <span class="s">مبادرة <bdi dir="ltr">100 Million Learners</bdi> · ديسمبر ٢٠٢٦</span>
         <span class="h">شهادة</span>
       </li>
       <li>
         <span class="t">Global Entrepreneurship and Business Essentials Bootcamp · Thunderbird / ASU</span>
-        <span class="s">مبادرة 100 Million Learners · ديسمبر ٢٠٢٦</span>
+        <span class="s">مبادرة <bdi dir="ltr">100 Million Learners</bdi> · ديسمبر ٢٠٢٦</span>
         <span class="h">شهادة</span>
       </li>
     </ul>
