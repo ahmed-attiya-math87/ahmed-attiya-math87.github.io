@@ -49,6 +49,17 @@ textarea{min-height:78px;resize:vertical}
 .seats{display:flex;gap:8px;margin-bottom:4px;flex-wrap:wrap}
 .chip{font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted)}
 .chip b{color:var(--ink)}
+.badge.warn{background:rgba(180,98,42,.12);color:#B4622A}
+.badge.bad{background:rgba(180,69,63,.12);color:#B4453F}
+.badge.navy{background:rgba(11,27,51,.08);color:var(--navy)}
+.att{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.att:last-child{border:0}
+.att .d{color:var(--muted);font-size:12px}
+.pill2{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(30,127,79,.1);color:var(--ok)}
+.pill2.abs{background:rgba(180,69,63,.1);color:#B4453F}
+.pill2.late{background:rgba(180,98,42,.12);color:#B4622A}
+.portal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.portal-top b{font-size:15px}
 </style>
 </head>
 <body>
@@ -212,19 +223,41 @@ async function checkPortal(){
   try{
     const d = await jsonp({action:"status", code: code, phone: phone});
     if(!d.ok) return showErr("portal-err", d.error || "مش لاقي الحجز");
+    const pay = d.payment || null;
+    const att = d.attendance || null;
+    const lvl = d.level || null;
+    const payCls = !pay ? "" : (pay.status === "مدفوع" ? "" : (pay.status === "جزئي" ? "warn" : (pay.status === "متأخر" ? "bad" : "navy")));
     const rows = [
       ["الطالب", d.studentName],
       ["الصف", d.gradeName],
       ["الرقم المرجعي", d.ref],
       ["حالة الاشتراك", d.status],
       ["المجموعة", d.group ? d.group.name + " · " + d.group.days + " · " + d.group.time : "لسه هتتحدد"],
-      ["المطلوب", d.amount + " ج.م"],
-      ["المقاعد", d.seats ? ("باقي " + d.seats.left + " من " + d.seats.capacity) : "غير متاح"]
+      ["المستوى", lvl && lvl.value ? lvl.value : "لسه متحددش"],
+      ["المطلوب شهريًا", d.amount + " ج.م"]
     ];
+    const payRows = pay ? [
+      ["الشهر", pay.monthLabel || pay.month],
+      ["المستحق", pay.due + " ج.م"],
+      ["المدفوع", pay.paid + " ج.م"],
+      ["الباقي", pay.remaining + " ج.م"]
+    ] : [];
+    const attRows = att && att.last && att.last.length ? att.last.map(function(x){
+      const cls = x.status === "غائب" ? "abs" : (x.status === "متأخر" ? "late" : "");
+      return '<div class="att"><span class="d">' + x.date + '</span><span class="pill2 ' + cls + '">' + x.status + '</span></div>';
+    }).join("") : '<p class="lead" style="margin:0">لسه مفيش حصص متسجلة.</p>';
     document.getElementById("portal-result").innerHTML =
-      '<div class="card"><h2>حالة الاشتراك</h2>' +
+      '<div class="card"><div class="portal-top"><h2 style="margin:0">حالة الاشتراك</h2>' +
+      (pay ? '<span class="badge ' + payCls + '">' + pay.status + '</span>' : '') + '</div>' +
       rows.map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("") +
-      '</div><div class="card"><h2>التقرير الأسبوعي</h2><p class="lead" style="margin:0">' +
+      (lvl && lvl.note ? '<div class="hint" style="margin-top:8px">ملاحظة المدرس: ' + lvl.note + '</div>' : '') +
+      '</div>' +
+      (pay ? '<div class="card"><h2>الدفع · ' + (pay.monthLabel || pay.month) + '</h2>' +
+        payRows.map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("") + '</div>' : '') +
+      '<div class="card"><div class="portal-top"><h2 style="margin:0">الحضور</h2>' +
+      (att ? '<span class="badge navy">' + att.pct + '% · ' + att.present + ' من ' + att.total + '</span>' : '') + '</div>' +
+      attRows + '</div>' +
+      '<div class="card"><h2>التقرير الأسبوعي</h2><p class="lead" style="margin:0">' +
       (d.report && d.report.text ? d.report.text : "لسه مش متاح") + '</p></div>';
   }catch(err){ showErr("portal-err", err.message || "حصلت مشكلة، جرب تاني"); }
 }
