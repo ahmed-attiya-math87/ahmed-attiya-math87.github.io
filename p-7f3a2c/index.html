@@ -723,7 +723,7 @@ const PLATFORM = {
   // 1-ب) المقاعد المتبقية: أرقام حقيقية من نفس API صفحة الحجز.
   //      لو الـAPI ما ردّتش: بنكتب «محدودة» بدل أي رقم، ومفيش رقم مخترع.
   (function () {
-    const SEATS_API = "https://script.google.com/macros/s/AKfycbyVtgbMOcvx8Ad5MltMaywkLgEaWZ0yQah5JAN7Mr8KnhqKbp07w0O0gcYU98tu99jtzQ/exec";
+    const SEATS_API = "https://script.google.com/macros/s/AKfycbyVtgbMOvcx8Ad5MltMaywkLgEaWZ0yQah5JAN7Mr8KnhqKbp07w0O0gcYU98tu99jtzQ/exec";
     const box = el => el.closest("b") || el.closest(".v") || el.parentElement;
     function unavailable() {
       $$("[data-seats-label]").forEach(el => { const b = box(el); if (b) b.textContent = "محدودة"; });
