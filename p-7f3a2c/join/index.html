@@ -252,9 +252,9 @@ async function checkPortal(){
     ];
     const payRows = pay ? [
       ["الشهر", pay.monthLabel || pay.month],
-      ["المستحق", pay.due + " ج.م"],
-      ["المدفوع", pay.paid + " ج.م"],
-      ["الباقي", pay.remaining + " ج.م"]
+      ["المستحق", pay.hidden ? "—" : pay.due + " ج.م"],
+      ["المدفوع", pay.hidden ? "—" : pay.paid + " ج.م"],
+      ["الباقي", pay.hidden ? "—" : pay.remaining + " ج.م"]
     ] : [];
     const attRows = att && att.last && att.last.length ? att.last.map(function(x){
       const cls = x.status === "غائب" ? "abs" : (x.status === "متأخر" ? "late" : "");
