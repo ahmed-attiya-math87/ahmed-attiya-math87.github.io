@@ -211,7 +211,6 @@ async function submitBooking(ev){
     document.getElementById("done-rows").innerHTML = [
       ["الطالب", d.studentName],
       ["الصف", d.gradeName],
-      ["المجموعة", d.group || "لسه هتتحدد"],
       [PRICE_LABEL, PRICE_VALUE],
       [DATES_LABEL, DATES_VALUE],
       ["كود بوابة ولي الأمر", d.portalCode]
@@ -247,7 +246,7 @@ async function checkPortal(){
       ["الصف", d.gradeName],
       ["الرقم المرجعي", d.ref],
       ["حالة الاشتراك", d.status],
-      ["المجموعة", d.group ? d.group.name + " · " + d.group.days + " · " + d.group.time : "لسه هتتحدد"],
+      [DATES_LABEL, DATES_VALUE],
       ["المستوى", lvl && lvl.value ? lvl.value : "لسه متحددش"],
       [PRICE_LABEL, PRICE_VALUE]
     ];
