@@ -83,15 +83,19 @@ textarea{min-height:78px;resize:vertical}
       <h1>احجز مقعد ابنك</h1>
       <p class="lead">اكتب البيانات مرة واحدة، هيظهرلك رقم مرجعي وكود بوابة ولي الأمر. المقعد بيتثبت بعد تأكيد الدفع.</p>
       <div class="seats" id="seats-strip"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px">
+        <span style="font-size:13px;font-weight:700;color:#0B1B33;background:#F4E9CE;border:1px dashed rgba(198,161,91,.75);border-radius:999px;padding:7px 13px">السعر: يُحدد قريبًا</span>
+        <span style="font-size:13px;color:#4A5A72;background:#FBF7EE;border:1px solid #E8DCC4;border-radius:999px;padding:7px 13px">المواعيد: تُعلن قبل بداية المجموعة</span>
+      </div>
       <form id="form-book" onsubmit="return submitBooking(event)">
         <label>اسم الطالب كامل <span>*</span></label>
         <input id="f-name" name="studentName" autocomplete="name" placeholder="مثال: محمد أحمد علي" required>
         <label>الصف <span>*</span></label>
         <select id="f-grade" name="grade" required>
           <option value="">اختر الصف</option>
-          <option value="g4">الصف الرابع الابتدائي · 149 ج.م</option>
-          <option value="g6">الصف السادس الابتدائي · 179 ج.م</option>
-          <option value="prep2">الصف الثاني الإعدادي · 199 ج.م</option>
+          <option value="g4">الصف الرابع الابتدائي</option>
+          <option value="g6">الصف السادس الابتدائي</option>
+          <option value="prep2">الصف الثاني الإعدادي</option>
         </select>
         <label>رقم ولي الأمر (واتساب) <span>*</span></label>
         <input id="f-pphone" name="parentPhone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
@@ -198,12 +202,13 @@ async function submitBooking(ev){
       ["الطالب", d.studentName],
       ["الصف", d.gradeName],
       ["المجموعة", d.group || "لسه هتتحدد"],
-      ["المطلوب", d.amount + " ج.م"],
+      ["السعر", "يُحدد قريبًا"],
+      ["المواعيد", "تُعلن قبل بداية المجموعة"],
       ["كود بوابة ولي الأمر", d.portalCode]
     ].map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("");
     document.getElementById("done-pay").innerHTML =
-      "<b>خطوة الدفع:</b> حوّل <b>"+d.amount+" ج.م</b> فودافون كاش على <b>"+(d.vodafoneCash||VODA)+"</b>، وابعت صورة التحويل على واتساب مع الرقم المرجعي <b>"+d.ref+"</b>. المقعد بيتأكد بعد المراجعة.";
-    document.getElementById("done-wa").href = "https://wa.me/201114964994?text=" + encodeURIComponent("السلام عليكم أستاذ أحمد، حوّلت " + d.amount + " ج.م فودافون كاش لحجز " + d.studentName + " · الرقم المرجعي " + d.ref);
+      "<b>خطوة الدفع:</b> هنبعتلك السعر والمواعيد على واتساب قبل بداية المجموعة، والدفع يبقى بعدها. الرقم المرجعي <b>"+d.ref+"</b> · المقعد بيتأكد بعد المراجعة.";
+    document.getElementById("done-wa").href = "https://wa.me/201114964994?text=" + encodeURIComponent("السلام عليكم أستاذ أحمد، حجزت لـ " + d.studentName + " · الرقم المرجعي " + d.ref);
     showTab("done");
     document.getElementById("form-book").reset();
     loadSeats();
@@ -234,7 +239,7 @@ async function checkPortal(){
       ["حالة الاشتراك", d.status],
       ["المجموعة", d.group ? d.group.name + " · " + d.group.days + " · " + d.group.time : "لسه هتتحدد"],
       ["المستوى", lvl && lvl.value ? lvl.value : "لسه متحددش"],
-      ["المطلوب شهريًا", d.amount + " ج.م"]
+      ["السعر", "يُحدد قريبًا"]
     ];
     const payRows = pay ? [
       ["الشهر", pay.monthLabel || pay.month],
