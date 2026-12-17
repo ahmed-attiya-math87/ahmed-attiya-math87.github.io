@@ -715,8 +715,9 @@ const PLATFORM = {
     el.textContent = (v === null || v === undefined) ? "—" : v;
   });
   $$("[data-seat-bar]").forEach(el => {
-    const left = PLATFORM.seatsLeft[el.dataset.seatBar] || 0;
-    const pct = Math.max(6, Math.min(100, Math.round((left / PLATFORM.seatsPerGroup) * 100)));
+    const v = PLATFORM.seatsLeft[el.dataset.seatBar];
+    if (v === null || v === undefined) { el.style.opacity = "0"; return; } // مفيش رقم لايف = مفيش شريط
+    const pct = Math.max(6, Math.min(100, Math.round((v / PLATFORM.seatsPerGroup) * 100)));
     setTimeout(() => { el.style.width = pct + "%"; }, 350);
   });
 
@@ -727,7 +728,7 @@ const PLATFORM = {
     const box = el => el.closest("b") || el.closest(".v") || el.parentElement;
     function unavailable() {
       $$("[data-seats-label]").forEach(el => { const b = box(el); if (b) b.textContent = "محدودة"; });
-      $$("[data-seat-bar]").forEach(el => { el.style.width = "100%"; el.style.opacity = "0.18"; });
+      $$("[data-seat-bar]").forEach(el => { el.style.opacity = "0"; });
     }
     function paint(list) {
       const map = {};
