@@ -84,8 +84,8 @@ textarea{min-height:78px;resize:vertical}
       <p class="lead">اكتب البيانات مرة واحدة، هيظهرلك رقم مرجعي وكود بوابة ولي الأمر. المقعد بيتثبت بعد تأكيد الدفع.</p>
       <div class="seats" id="seats-strip"></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px">
-        <span style="font-size:13px;font-weight:700;color:#0B1B33;background:#F4E9CE;border:1px dashed rgba(198,161,91,.75);border-radius:999px;padding:7px 13px">السعر: يُحدد قريبًا</span>
-        <span style="font-size:13px;color:#4A5A72;background:#FBF7EE;border:1px solid #E8DCC4;border-radius:999px;padding:7px 13px">المواعيد: تُعلن قبل بداية المجموعة</span>
+        <span id="ph-price" style="font-size:13px;font-weight:700;color:#0B1B33;background:#F4E9CE;border:1px dashed rgba(198,161,91,.75);border-radius:999px;padding:7px 13px">السعر: يُحدد قريبًا</span>
+        <span id="ph-dates" style="font-size:13px;color:#4A5A72;background:#FBF7EE;border:1px solid #E8DCC4;border-radius:999px;padding:7px 13px">المواعيد: تُعلن قبل بداية المجموعة</span>
       </div>
       <form id="form-book" onsubmit="return submitBooking(event)">
         <label>اسم الطالب كامل <span>*</span></label>
@@ -169,6 +169,16 @@ function showTab(which){
 function showErr(id,msg){ const e=document.getElementById(id); e.textContent=msg; e.style.display="block"; }
 function hideErr(id){ document.getElementById(id).style.display="none"; }
 
+/* ====== القيم المؤقتة: تتغير من هنا وبس ====== */
+const PRICE_LABEL = "السعر", PRICE_VALUE = "يُحدد قريبًا";
+const DATES_LABEL = "المواعيد", DATES_VALUE = "تُعلن قبل بداية المجموعة";
+const PRICE_TEXT = PRICE_LABEL + ": " + PRICE_VALUE;
+const DATES_TEXT = DATES_LABEL + ": " + DATES_VALUE;
+/* ============================================ */
+
+document.getElementById("ph-price").textContent = PRICE_TEXT;
+document.getElementById("ph-dates").textContent = DATES_TEXT;
+
 async function loadSeats(){
   try{
     const d = await jsonp({action:"seats"});
@@ -202,8 +212,8 @@ async function submitBooking(ev){
       ["الطالب", d.studentName],
       ["الصف", d.gradeName],
       ["المجموعة", d.group || "لسه هتتحدد"],
-      ["السعر", "يُحدد قريبًا"],
-      ["المواعيد", "تُعلن قبل بداية المجموعة"],
+      [PRICE_LABEL, PRICE_VALUE],
+      [DATES_LABEL, DATES_VALUE],
       ["كود بوابة ولي الأمر", d.portalCode]
     ].map(r=>'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("");
     document.getElementById("done-pay").innerHTML =
@@ -239,7 +249,7 @@ async function checkPortal(){
       ["حالة الاشتراك", d.status],
       ["المجموعة", d.group ? d.group.name + " · " + d.group.days + " · " + d.group.time : "لسه هتتحدد"],
       ["المستوى", lvl && lvl.value ? lvl.value : "لسه متحددش"],
-      ["السعر", "يُحدد قريبًا"]
+      [PRICE_LABEL, PRICE_VALUE]
     ];
     const payRows = pay ? [
       ["الشهر", pay.monthLabel || pay.month],
