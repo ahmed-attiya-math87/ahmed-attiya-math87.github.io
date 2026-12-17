@@ -152,6 +152,10 @@ p{margin:0}
 .price{display:flex;align-items:baseline;gap:7px;margin-top:16px}
 .price b{font-size:38px;font-family:"Playfair Display",Georgia,serif;color:var(--gold-2);line-height:1}
 .price span{font-size:13.5px;color:#9FB0C3}
+.price.pending{align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.price.pending b{font-size:15px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:700;color:var(--gold-3);background:rgba(198,161,91,.15);border:1px dashed rgba(198,161,91,.7);border-radius:999px;padding:8px 15px;line-height:1.25}
+.gcard .dates{margin-top:10px;font-size:12.8px;color:#9FB0C3;display:flex;align-items:flex-start;gap:7px;line-height:1.55}
+.gcard .dates::before{content:"";width:6px;height:6px;margin-top:6px;border-radius:50%;background:var(--gold);flex:none}
 .gbody{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
 .seats{background:#F8F5ED;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .seats .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:7px}
@@ -467,7 +471,7 @@ details.q .a{padding:0 22px 20px;color:var(--muted);font-size:14.8px;line-height
       </label>
     </div>
 
-    <div class="result-line"><span>النتائج: <b id="resultCount">3</b> صفوف متاحة</span><span>الأسعار شاملة المنصة والقناة والتقارير</span></div>
+    <div class="result-line"><span>النتائج: <b id="resultCount">3</b> صفوف متاحة</span><span>الاشتراك شامل المنصة والقناة والتقارير · السعر والمواعيد بيُعلنوا قبل بداية المجموعة</span></div>
 
     <div class="grade-grid" id="gradeGrid">
       <article class="gcard" data-stage="primary" data-price="149" data-seats="9" data-pop="2" data-name="الصف الرابع الابتدائي رابعة ابتدائي 4">
@@ -475,7 +479,8 @@ details.q .a{padding:0 22px 20px;color:var(--muted);font-size:14.8px;line-height
           <div class="gnum">4</div>
           <h3>الصف الرابع الابتدائي</h3>
           <div class="stage">ابتدائي · ماث لغات</div>
-          <div class="price"><b data-price-for="g4">149</b><span>ج.م / شهريًا</span></div>
+          <div class="price pending"><b data-bind="priceText">السعر: يُحدد قريبًا</b></div>
+          <div class="dates" data-bind="datesText">المواعيد: تُعلن قبل بداية المجموعة</div>
         </div>
         <div class="gbody">
           <div class="seats">
@@ -497,7 +502,8 @@ details.q .a{padding:0 22px 20px;color:var(--muted);font-size:14.8px;line-height
           <div class="gnum">6</div>
           <h3>الصف السادس الابتدائي</h3>
           <div class="stage">ابتدائي · ماث لغات</div>
-          <div class="price"><b data-price-for="g6">179</b><span>ج.م / شهريًا</span></div>
+          <div class="price pending"><b data-bind="priceText">السعر: يُحدد قريبًا</b></div>
+          <div class="dates" data-bind="datesText">المواعيد: تُعلن قبل بداية المجموعة</div>
         </div>
         <div class="gbody">
           <div class="seats">
@@ -518,7 +524,8 @@ details.q .a{padding:0 22px 20px;color:var(--muted);font-size:14.8px;line-height
           <div class="gnum">2ع</div>
           <h3>الصف الثاني الإعدادي</h3>
           <div class="stage">إعدادي · ماث لغات</div>
-          <div class="price"><b data-price-for="prep2">199</b><span>ج.م / شهريًا</span></div>
+          <div class="price pending"><b data-bind="priceText">السعر: يُحدد قريبًا</b></div>
+          <div class="dates" data-bind="datesText">المواعيد: تُعلن قبل بداية المجموعة</div>
         </div>
         <div class="gbody">
           <div class="seats">
@@ -571,7 +578,7 @@ details.q .a{padding:0 22px 20px;color:var(--muted);font-size:14.8px;line-height
         <div class="rrow"><span class="k">الحل المكتوب</span><span class="v warn">محتاج تركيز في خطوة الضرب</span></div>
         <div class="note"><b>ملاحظة المدرس:</b> مستواه بيتحسن في الكسور، ومحتاج تدريب زيادة على المسائل الكلامية. هبعتله تدريب قصير الأسبوع الجاي.</div>
         <div class="wallet">
-          <div><div class="t">رصيد محفظة الاشتراك</div><div class="v">179 ج.م</div></div>
+          <div><div class="t">رصيد محفظة الاشتراك</div><div class="v">—</div></div>
           <a class="btn btn-gold js-wa" href="#" data-msg="السلام عليكم أستاذ أحمد، عايز أجدّد الاشتراك">جدّد الآن</a>
         </div>
       </div>
@@ -680,7 +687,10 @@ const PLATFORM = {
   whatsapp: "201114964994",
   seatsPerGroup: 25,
   prices: { g4: 149, g6: 179, prep2: 199 },
-  seatsLeft: { g4: 9, g6: 6, prep2: 11 }
+  seatsLeft: { g4: 9, g6: 6, prep2: 11 },
+  /* القيم المؤقتة: تتغير من هنا في سطر واحد لما الأسعار والمواعيد تتحدد */
+  priceText: "السعر: يُحدد قريبًا",
+  datesText: "المواعيد: تُعلن قبل بداية المجموعة"
 };
 /* ========================================================== */
 
